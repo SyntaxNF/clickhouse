@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/set-role.mdx
+
+# CASE CURRENT
+SET ROLE { DEFAULT | NONE | role [, ...] | ALL [ EXCEPT excluded_role [, ...] ] }
+
+# CASE DEFAULT
+SET DEFAULT ROLE { NONE | role [, ...] | ALL [ EXCEPT excluded_role [, ...] ] } TO { user | CURRENT_USER } [, ...]

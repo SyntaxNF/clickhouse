@@ -1,0 +1,16 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/ttl.mdx
+
+# CASE MODIFY
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY TTL ttl_rule [, ...]
+
+# CASE REMOVE
+ALTER TABLE name [ ON CLUSTER cluster ] REMOVE TTL
+
+# CASE MATERIALIZE
+ALTER TABLE name [ ON CLUSTER cluster ] MATERIALIZE TTL [ IN PARTITION partition_expression ]
+
+# WHERE ttl_rule
+expression [ { DELETE [ WHERE condition ] | TO DISK 'disk_name' | TO VOLUME 'volume_name' | RECOMPRESS CODEC ( codec [, ...] ) | GROUP BY grouping_expression [ SET assignment [, ...] ] } ]
+
+# WHERE assignment
+colname = value

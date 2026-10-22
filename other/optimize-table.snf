@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/optimize.mdx
+
+# CASE NORMAL
+OPTIMIZE TABLE name [ FINAL ]
+
+# CASE EXTENDED
+OPTIMIZE TABLE name [ ON CLUSTER cluster ] [ PARTITION { partition_expression | ID 'partition_id' } ] [ { FINAL | FORCE } ] [ DEDUPLICATE [ BY deduplicate_expression [, ...] ] ]
+
+# CASE DRY_RUN
+OPTIMIZE TABLE name DRY RUN PARTS 'part_name' [, ...] [ DEDUPLICATE [ BY deduplicate_expression [, ...] ] ] [ CLEANUP ]

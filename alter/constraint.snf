@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/constraint.mdx
+
+# CASE ADD
+ALTER TABLE name [ ON CLUSTER cluster ] ADD CONSTRAINT [ IF NOT EXISTS ] constraint_name { CHECK | ASSUME } expression
+
+# CASE MODIFY
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY CONSTRAINT [ IF EXISTS ] constraint_name { CHECK | ASSUME } expression
+
+# CASE DROP
+ALTER TABLE name [ ON CLUSTER cluster ] DROP CONSTRAINT [ IF EXISTS ] constraint_name

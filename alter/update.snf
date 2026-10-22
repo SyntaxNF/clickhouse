@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/update.mdx
+
+ALTER TABLE name [ ON CLUSTER cluster ] UPDATE assignment [, ...]
+[ IN PARTITION partition_expression ] WHERE condition [ SETTINGS setting [, ...] ]
+
+# WHERE assignment
+colname = expression
+
+# WHERE setting
+setting_name = value

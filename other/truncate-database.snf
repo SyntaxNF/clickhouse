@@ -1,0 +1,3 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/truncate.mdx
+
+TRUNCATE DATABASE [ IF EXISTS ] name [ ON CLUSTER cluster ]

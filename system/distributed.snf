@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/system.mdx
+
+# CASE START_STOP
+SYSTEM { START | STOP } DISTRIBUTED SENDS [ ON CLUSTER cluster ] [ table_name ]
+
+# CASE FLUSH
+SYSTEM FLUSH DISTRIBUTED [ ON CLUSTER cluster ] table_name

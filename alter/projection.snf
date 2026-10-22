@@ -1,0 +1,16 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/projection.mdx
+
+# CASE ADD
+ALTER TABLE name [ ON CLUSTER cluster ] ADD PROJECTION [ IF NOT EXISTS ] projection_name ( projection_query )
+
+# CASE DROP
+ALTER TABLE name [ ON CLUSTER cluster ] DROP PROJECTION [ IF EXISTS ] projection_name
+
+# CASE MATERIALIZE
+ALTER TABLE name [ ON CLUSTER cluster ] MATERIALIZE PROJECTION [ IF EXISTS ] projection_name [ IN PARTITION partition_expression ]
+
+# CASE CLEAR
+ALTER TABLE name [ ON CLUSTER cluster ] CLEAR PROJECTION [ IF EXISTS ] projection_name [ IN PARTITION partition_expression ]
+
+# STATEMENT projection_query
+SELECT

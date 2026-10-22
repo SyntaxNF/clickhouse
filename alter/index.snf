@@ -1,0 +1,14 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/skipping-index.mdx
+
+# CASE ADD
+ALTER TABLE name [ ON CLUSTER cluster ] ADD INDEX [ IF NOT EXISTS ] index_name expression TYPE index_type
+[ GRANULARITY granularity ] [ { FIRST | AFTER after_index } ]
+
+# CASE DROP
+ALTER TABLE name [ ON CLUSTER cluster ] DROP INDEX [ IF EXISTS ] index_name
+
+# CASE MATERIALIZE
+ALTER TABLE name [ ON CLUSTER cluster ] MATERIALIZE INDEX [ IF EXISTS ] index_name [ IN PARTITION partition_expression ]
+
+# CASE CLEAR
+ALTER TABLE name [ ON CLUSTER cluster ] CLEAR INDEX [ IF EXISTS ] index_name [ IN PARTITION partition_expression ]

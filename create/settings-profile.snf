@@ -1,0 +1,17 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/settings-profile.mdx
+
+CREATE SETTINGS PROFILE [ { IF NOT EXISTS | OR REPLACE } ] name [, ...]
+[ ON CLUSTER cluster ] [ IN access_storage ]
+[ SETTINGS profile_setting [, ...] ] [ TO assignee ]
+
+# WHERE profile_setting
+{ setting | INHERIT 'profile_name' }
+
+# WHERE setting
+variable { = value [ MIN = min_value ] [ MAX = max_value ] [ writability ] | MIN = min_value [ MAX = max_value ] [ writability ] | MAX = max_value [ writability ] | writability }
+
+# WHERE writability
+{ CONST | READONLY | WRITABLE | CHANGEABLE_IN_READONLY }
+
+# WHERE assignee
+{ role [, ...] | NONE | ALL [ EXCEPT excluded_role [, ...] ] }

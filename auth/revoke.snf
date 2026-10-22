@@ -1,0 +1,13 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/revoke.mdx
+
+# CASE NORMAL
+REVOKE privilege [, ...] ON scope FROM grantee
+
+# WHERE privilege
+{ SELECT | INSERT | CREATE TABLE | CREATE VIEW | CREATE DICTIONARY | ALTER TABLE | DROP TABLE | DROP VIEW | DROP DICTIONARY | TRUNCATE | OPTIMIZE }
+
+# CASE EXTENDED
+REVOKE [ ON CLUSTER cluster ] [ GRANT OPTION FOR ] privilege_spec [, ...] ON scope FROM { grantee [, ...] | ALL [ EXCEPT excluded_grantee [, ...] ] }
+
+# WHERE privilege_spec
+privilege_name [ ( colname [, ...] ) ]

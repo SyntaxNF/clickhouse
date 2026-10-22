@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/rename.mdx
+
+# CASE NORMAL
+RENAME TABLE name TO new_name
+
+# CASE EXTENDED
+RENAME TABLE rename_pair [, ...] [ ON CLUSTER cluster ]
+
+# WHERE rename_pair
+name TO new_name

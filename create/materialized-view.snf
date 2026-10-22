@@ -1,0 +1,34 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/view.mdx
+
+# CASE NORMAL
+CREATE MATERIALIZED VIEW name TO target_table AS query_statement
+
+# STATEMENT query_statement
+SELECT
+WITH
+
+# CASE TO_TABLE
+{ CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] | CREATE OR REPLACE MATERIALIZED VIEW } name [ ON CLUSTER cluster ]
+TO target_table [ ( target_column [, ...] ) ]
+[ DEFINER = definer ] [ SQL SECURITY { DEFINER | NONE } ]
+AS query_statement [ COMMENT 'comment' ]
+
+# CASE WITH_ENGINE
+{ CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] | CREATE OR REPLACE MATERIALIZED VIEW } name [ ON CLUSTER cluster ]
+[ ( view_column [, ...] ) ] ENGINE = engine [ PARTITION BY partition_expression ] [ ORDER BY order_expression ]
+[ POPULATE ] [ DEFINER = definer ] [ SQL SECURITY { DEFINER | NONE } ]
+AS query_statement [ COMMENT 'comment' ]
+
+# CASE REFRESHABLE
+CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] name [ ON CLUSTER cluster ]
+REFRESH { EVERY interval_expression [ OFFSET offset_expression ] | AFTER interval_expression }
+[ RANDOMIZE FOR randomize_expression ] [ DEPENDS ON dependency [, ...] ] [ SETTINGS refresh_setting [, ...] ]
+[ APPEND ] { TO target_table | ENGINE = engine [ ORDER BY order_expression ] } [ EMPTY ]
+[ DEFINER = definer ] [ SQL SECURITY { DEFINER | NONE } ]
+AS query_statement [ COMMENT 'comment' ]
+
+# WHERE view_column
+colname datatype
+
+# WHERE refresh_setting
+setting_name = value

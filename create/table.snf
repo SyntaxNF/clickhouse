@@ -1,0 +1,55 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/table.mdx
+
+# CASE NORMAL
+CREATE TABLE name ( column_definition [, ...] )
+ENGINE = engine
+[ PARTITION BY partition_expression ]
+ORDER BY order_expression
+[ PRIMARY KEY primary_expression ]
+[ TTL ttl_expression ]
+[ COMMENT 'comment' ]
+
+# WHERE column_definition
+colname datatype [ DEFAULT default_expression ] [ COMMENT 'column_comment' ]
+
+# CASE EXTENDED
+{ CREATE TABLE [ IF NOT EXISTS ] | CREATE OR REPLACE TABLE | REPLACE TABLE } name [ ON CLUSTER cluster ]
+( table_element [, ...] )
+ENGINE = engine
+[ PARTITION BY partition_expression ] [ PRIMARY KEY primary_expression ] [ ORDER BY order_expression ]
+[ SAMPLE BY sample_expression ] [ TTL ttl_expression ]
+[ SETTINGS table_setting [, ...] ] [ COMMENT 'comment' ]
+
+# CASE TEMPORARY
+CREATE TEMPORARY TABLE [ IF NOT EXISTS ] name ( extended_column [, ...] ) [ ENGINE = engine ]
+
+# CASE AS_TABLE
+CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] AS source_table [ ENGINE = engine ]
+
+# CASE AS_SELECT
+CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ]
+[ ( extended_column [, ...] ) ] ENGINE = engine [ ORDER BY order_expression ]
+[ EMPTY ] AS query_statement
+
+# CASE CLONE
+CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] CLONE AS source_table
+
+# CASE TABLE_FUNCTION
+CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] AS table_function
+
+# WHERE table_element
+{ extended_column | INDEX index_name index_expression TYPE index_type [ GRANULARITY granularity ] | CONSTRAINT constraint_name { CHECK | ASSUME } constraint_expression | PROJECTION projection_name ( projection_query ) }
+
+# WHERE extended_column
+colname datatype [ { DEFAULT | MATERIALIZED | ALIAS | EPHEMERAL } expression ]
+[ COMMENT 'column_comment' ] [ CODEC ( codec [, ...] ) ] [ TTL column_ttl ]
+
+# WHERE table_setting
+setting_name = value
+
+# STATEMENT query_statement
+SELECT
+WITH
+
+# STATEMENT projection_query
+SELECT

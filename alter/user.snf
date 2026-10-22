@@ -1,0 +1,45 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/user.mdx
+
+# CASE NORMAL
+ALTER USER name IDENTIFIED WITH auth_type BY 'password'
+
+# CASE RENAME
+ALTER USER [ IF EXISTS ] name RENAME TO new_name [ ON CLUSTER cluster ]
+
+# CASE AUTHENTICATION
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ]
+{ NOT IDENTIFIED | RESET AUTHENTICATION METHODS TO NEW | { IDENTIFIED | ADD IDENTIFIED } WITH auth_type BY 'password' }
+[ { VALID UNTIL 'valid_until' | VALID FOR INTERVAL interval_expression } ]
+
+# CASE HOST
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ] [ { ADD | DROP } ] HOST { host_item [, ...] | ANY | NONE }
+
+# CASE DEFAULT_ROLE
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ] DEFAULT ROLE { role [, ...] | ALL [ EXCEPT excluded_role [, ...] ] | NONE }
+
+# CASE DEFAULT_DATABASE
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ] DEFAULT DATABASE { database_name | NONE }
+
+# CASE GRANTEES
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ] GRANTEES { grantee [, ...] | ANY | NONE } [ EXCEPT excluded_grantee [, ...] ]
+
+# CASE ADD_SETTINGS
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ] { ADD SETTINGS | MODIFY SETTINGS | SET } constrained_setting [, ...]
+
+# CASE DROP_SETTINGS
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ] DROP SETTINGS variable [, ...]
+
+# CASE PROFILES
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ] { ADD | DROP } PROFILES 'profile_name' [, ...]
+
+# CASE DROP_ALL
+ALTER USER [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ] DROP ALL { SETTINGS | PROFILES }
+
+# WHERE host_item
+{ LOCAL | NAME 'host' | REGEXP 'pattern' | IP 'address' | LIKE 'pattern' }
+
+# WHERE constrained_setting
+variable { = value [ MIN = min_value ] [ MAX = max_value ] [ writability ] | MIN = min_value [ MAX = max_value ] [ writability ] | MAX = max_value [ writability ] | writability }
+
+# WHERE writability
+{ CONST | READONLY | WRITABLE | CHANGEABLE_IN_READONLY }

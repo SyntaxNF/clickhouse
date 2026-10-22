@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/grant.mdx
+
+# CASE NORMAL
+GRANT role TO grantee
+
+# CASE EXTENDED
+GRANT [ ON CLUSTER cluster ] role [, ...] TO grantee [, ...] [ WITH ADMIN OPTION ] [ WITH REPLACE OPTION ]

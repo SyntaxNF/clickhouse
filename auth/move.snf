@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/move.mdx
+
+# CASE ENTITY
+MOVE { USER | ROLE | QUOTA | SETTINGS PROFILE } name [, ...] TO access_storage
+
+# CASE ROW_POLICY
+MOVE ROW POLICY name [, ...] ON table_name TO access_storage

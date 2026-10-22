@@ -1,0 +1,16 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/system.mdx
+
+# CASE MERGES
+SYSTEM { START | STOP } MERGES [ ON CLUSTER cluster ] [ table_name ]
+
+# CASE TTL
+SYSTEM { START | STOP } TTL MERGES [ ON CLUSTER cluster ] [ table_name ]
+
+# CASE MOVES
+SYSTEM { START | STOP } MOVES [ ON CLUSTER cluster ] [ table_name ]
+
+# CASE WAIT_PARTS
+SYSTEM WAIT LOADING PARTS [ ON CLUSTER cluster ] table_name
+
+# CASE PRIMARY_KEY
+SYSTEM { LOAD | UNLOAD } PRIMARY KEY [ ON CLUSTER cluster ] table_name

@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/drop.mdx
+
+# CASE NORMAL
+DROP DICTIONARY name
+
+# CASE EXTENDED
+DROP DICTIONARY [ IF EXISTS ] name [ ON CLUSTER cluster ] [ SYNC ]

@@ -1,0 +1,16 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/system.mdx
+
+# CASE REFRESH
+SYSTEM REFRESH VIEW name
+
+# CASE WAIT
+SYSTEM WAIT VIEW name
+
+# CASE CANCEL
+SYSTEM CANCEL VIEW name
+
+# CASE START_STOP
+SYSTEM { START | STOP } VIEW name
+
+# CASE START_STOP_ALL
+SYSTEM { START | STOP } VIEWS

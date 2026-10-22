@@ -1,0 +1,3 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/drop.mdx
+
+DROP SETTINGS PROFILE [ IF EXISTS ] name [, ...] [ ON CLUSTER cluster ]

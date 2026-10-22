@@ -1,0 +1,43 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/select/index.mdx
+
+# CASE SELECT
+[ WITH with_expression [, ...] ]
+SELECT [ DISTINCT [ ON ( distinct_expression [, ...] ) ] ] select_item [, ...]
+[ FROM from_expression
+  [ join_clause [ ...] ]
+  [ { ARRAY JOIN | LEFT ARRAY JOIN } array_expression [, ...] ] ]
+[ PREWHERE prewhere_condition ] [ WHERE condition ]
+[ GROUP BY grouping_expression [, ...] [ WITH { ROLLUP | CUBE } ] [ WITH TOTALS ] ]
+[ HAVING having_condition ]
+[ WINDOW window_name AS ( window_expression ) ]
+[ QUALIFY qualify_condition ]
+[ ORDER BY ordering [, ...] ]
+[ LIMIT limit_by BY limit_by_expression [, ...] ]
+[ LIMIT limit_count [ OFFSET offset_count ] [ WITH TIES ] ]
+[ SETTINGS setting [, ...] ] [ FORMAT format_name ]
+
+# CASE UNION
+( query_statement ) { UNION ALL | UNION DISTINCT | INTERSECT | EXCEPT } ( other_query )
+
+# WHERE select_item
+expression [ AS alias ]
+
+# WHERE join_clause
+[ GLOBAL ] { [ INNER ] [ { ALL | ANY } ] JOIN join_source join_predicate | { LEFT | RIGHT | FULL } [ OUTER ] [ { ALL | ANY } ] JOIN join_source join_predicate | { LEFT | RIGHT } { SEMI | ANTI } JOIN join_source join_predicate | [ LEFT ] ASOF JOIN join_source join_predicate | CROSS JOIN join_source }
+
+# WHERE join_predicate
+{ ON join_condition | USING ( colname [, ...] ) }
+
+# WHERE ordering
+order_expression [ { ASC | DESC } ] [ NULLS { FIRST | LAST } ] [ COLLATE 'collation' ] [ WITH FILL [ FROM fill_from ] [ TO fill_to ] [ STEP fill_step ] ]
+
+# WHERE setting
+setting_name = value
+
+# STATEMENT query_statement
+SELECT
+WITH
+
+# STATEMENT other_query
+SELECT
+WITH

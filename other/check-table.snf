@@ -1,0 +1,3 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/check-table.mdx
+
+CHECK TABLE name [ { PARTITION partition_expression | PART 'part_name' } ] [ FORMAT format_name ]

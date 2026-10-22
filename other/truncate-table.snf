@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/truncate.mdx
+
+# CASE NORMAL
+TRUNCATE TABLE name
+
+# CASE EXTENDED
+TRUNCATE [ TEMPORARY ] TABLE [ IF EXISTS ] name [ ON CLUSTER cluster ] [ SYNC ]

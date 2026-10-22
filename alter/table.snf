@@ -1,0 +1,13 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/index.mdx
+
+# CASE COMMENT
+ALTER TABLE name MODIFY COMMENT 'comment'
+
+# CASE ADD_COLUMN
+ALTER TABLE name ADD COLUMN colname datatype [ DEFAULT default_expression ]
+
+# CASE DROP_COLUMN
+ALTER TABLE name DROP COLUMN colname
+
+# CASE TTL
+ALTER TABLE name MODIFY TTL ttl_expression

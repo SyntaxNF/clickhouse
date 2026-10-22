@@ -1,0 +1,28 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/role.mdx
+
+# CASE RENAME
+ALTER ROLE [ IF EXISTS ] name RENAME TO new_name [ ON CLUSTER cluster ]
+
+# CASE ADD_SETTINGS
+ALTER ROLE [ IF EXISTS ] name [ ON CLUSTER cluster ] ADD SETTINGS setting [, ...]
+
+# CASE MODIFY_SETTINGS
+ALTER ROLE [ IF EXISTS ] name [ ON CLUSTER cluster ] MODIFY SETTINGS setting [, ...]
+
+# CASE DROP_SETTINGS
+ALTER ROLE [ IF EXISTS ] name [ ON CLUSTER cluster ] DROP SETTINGS variable [, ...]
+
+# CASE ADD_PROFILES
+ALTER ROLE [ IF EXISTS ] name [ ON CLUSTER cluster ] ADD PROFILES 'profile_name' [, ...]
+
+# CASE DROP_PROFILES
+ALTER ROLE [ IF EXISTS ] name [ ON CLUSTER cluster ] DROP PROFILES 'profile_name' [, ...]
+
+# CASE DROP_ALL
+ALTER ROLE [ IF EXISTS ] name [ ON CLUSTER cluster ] DROP ALL { SETTINGS | PROFILES }
+
+# WHERE setting
+variable { = value [ MIN = min_value ] [ MAX = max_value ] [ writability ] | MIN = min_value [ MAX = max_value ] [ writability ] | MAX = max_value [ writability ] | writability }
+
+# WHERE writability
+{ CONST | READONLY | WRITABLE | CHANGEABLE_IN_READONLY }

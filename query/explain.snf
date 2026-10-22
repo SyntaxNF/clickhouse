@@ -1,0 +1,35 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/explain.mdx
+
+# CASE AST
+EXPLAIN AST statement
+
+# CASE SYNTAX
+EXPLAIN SYNTAX query_statement
+
+# CASE PLAN
+EXPLAIN [ PLAN ] [ option [, ...] ] query_statement
+
+# CASE PIPELINE
+EXPLAIN PIPELINE [ option [, ...] ] query_statement
+
+# CASE QUERY_TREE
+EXPLAIN QUERY TREE [ option [, ...] ] query_statement
+
+# CASE ESTIMATE
+EXPLAIN ESTIMATE query_statement
+
+# WHERE option
+setting_name = value
+
+# STATEMENT query_statement
+SELECT
+WITH
+
+# STATEMENT statement
+SELECT
+WITH
+INSERT
+CREATE
+ALTER
+DROP
+SYSTEM

@@ -1,0 +1,3 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/order-by.mdx
+
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY ORDER BY expression

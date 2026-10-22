@@ -1,0 +1,37 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/settings-profile.mdx
+
+# CASE REPLACE
+ALTER SETTINGS PROFILE [ IF EXISTS ] name [ ON CLUSTER cluster ] SETTINGS setting [, ...] [ TO assignee ]
+
+# CASE ADD_SETTINGS
+ALTER SETTINGS PROFILE [ IF EXISTS ] name [ ON CLUSTER cluster ] ADD SETTINGS setting [, ...]
+
+# CASE MODIFY_SETTINGS
+ALTER SETTINGS PROFILE [ IF EXISTS ] name [ ON CLUSTER cluster ] MODIFY SETTINGS setting [, ...]
+
+# CASE DROP_SETTINGS
+ALTER SETTINGS PROFILE [ IF EXISTS ] name [ ON CLUSTER cluster ] DROP SETTINGS variable [, ...]
+
+# CASE ADD_PROFILES
+ALTER SETTINGS PROFILE [ IF EXISTS ] name [ ON CLUSTER cluster ] ADD PROFILES 'profile_name' [, ...]
+
+# CASE DROP_PROFILES
+ALTER SETTINGS PROFILE [ IF EXISTS ] name [ ON CLUSTER cluster ] DROP PROFILES 'profile_name' [, ...]
+
+# CASE DROP_ALL
+ALTER SETTINGS PROFILE [ IF EXISTS ] name [ ON CLUSTER cluster ] DROP ALL { SETTINGS | PROFILES }
+
+# CASE ASSIGN
+ALTER SETTINGS PROFILE [ IF EXISTS ] name [ ON CLUSTER cluster ] TO assignee
+
+# CASE RENAME
+ALTER SETTINGS PROFILE [ IF EXISTS ] name RENAME TO new_name [ ON CLUSTER cluster ]
+
+# WHERE setting
+variable { = value [ MIN = min_value ] [ MAX = max_value ] [ writability ] | MIN = min_value [ MAX = max_value ] [ writability ] | MAX = max_value [ writability ] | writability }
+
+# WHERE writability
+{ CONST | READONLY | WRITABLE | CHANGEABLE_IN_READONLY }
+
+# WHERE assignee
+{ role [, ...] | NONE | ALL [ EXCEPT excluded_role [, ...] ] }

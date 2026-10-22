@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/sample-by.mdx
+
+# CASE MODIFY
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY SAMPLE BY expression
+
+# CASE REMOVE
+ALTER TABLE name [ ON CLUSTER cluster ] REMOVE SAMPLE BY

@@ -1,0 +1,9 @@
+# https://github.com/ClickHouse/clickhouse-docs/blob/89036285e33b88b424ebc397cce3cb70e9c2b5a9/docs/operations_/backup_restore/_snippets/_syntax.md
+
+BACKUP backup_object [, ...] [ ON CLUSTER cluster ] TO backup_location [ SETTINGS backup_setting [, ...] ] [ ASYNC ]
+
+# WHERE backup_object
+{ TABLE name [ AS new_name ] [ PARTITIONS partition_expression [, ...] ] | DICTIONARY name [ AS new_name ] | VIEW name [ AS new_name ] | TEMPORARY TABLE name [ AS new_name ] | DATABASE database_name [ AS new_database ] [ EXCEPT TABLES excluded_table [, ...] ] | ALL [ EXCEPT { TABLES excluded_table [, ...] | DATABASES excluded_database [, ...] } ] }
+
+# WHERE backup_setting
+setting_name = value

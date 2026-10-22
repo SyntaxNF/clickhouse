@@ -1,0 +1,23 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/insert-into.mdx
+
+# CASE VALUES
+INSERT INTO table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] VALUES row [, ...]
+
+# CASE SELECT
+INSERT INTO table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] query_statement
+
+# CASE FORMAT
+INSERT INTO table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] FORMAT format_name data
+
+# CASE FUNCTION
+INSERT INTO FUNCTION table_function [ SETTINGS setting [, ...] ] query_statement
+
+# WHERE row
+( expression [, ...] )
+
+# WHERE setting
+setting_name = value
+
+# STATEMENT query_statement
+SELECT
+WITH

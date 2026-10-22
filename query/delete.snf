@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/delete.mdx
+
+DELETE FROM table_name [ ON CLUSTER cluster ] [ IN PARTITION partition_expression [, ...] ] WHERE condition
+[ SETTINGS setting [, ...] ]
+
+# WHERE setting
+setting_name = value

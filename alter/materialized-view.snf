@@ -1,0 +1,12 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/view.mdx
+
+# CASE QUERY
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY QUERY query_statement
+
+# CASE REFRESH
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY REFRESH { EVERY interval_expression [ OFFSET offset_expression ] | AFTER interval_expression } [ RANDOMIZE FOR randomize_expression ]
+[ DEPENDS ON dependency [, ...] ]
+
+# STATEMENT query_statement
+SELECT
+WITH

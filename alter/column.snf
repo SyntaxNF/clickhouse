@@ -1,0 +1,38 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/column.mdx
+
+# CASE ADD
+ALTER TABLE name [ ON CLUSTER cluster ] ADD COLUMN [ IF NOT EXISTS ] colname datatype
+[ { DEFAULT | MATERIALIZED | ALIAS | EPHEMERAL } expression ] [ COMMENT 'comment' ]
+[ CODEC ( codec [, ...] ) ] [ TTL ttl_expression ] [ { FIRST | AFTER after_column } ]
+
+# CASE MODIFY
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY COLUMN [ IF EXISTS ] colname datatype
+[ { DEFAULT | MATERIALIZED | ALIAS } expression ] [ COMMENT 'comment' ]
+[ CODEC ( codec [, ...] ) ] [ TTL ttl_expression ] [ { FIRST | AFTER after_column } ]
+
+# CASE DROP
+ALTER TABLE name [ ON CLUSTER cluster ] DROP COLUMN [ IF EXISTS ] colname
+
+# CASE RENAME
+ALTER TABLE name [ ON CLUSTER cluster ] RENAME COLUMN [ IF EXISTS ] colname TO new_name
+
+# CASE CLEAR
+ALTER TABLE name [ ON CLUSTER cluster ] CLEAR COLUMN [ IF EXISTS ] colname [ IN PARTITION partition_expression ]
+
+# CASE MATERIALIZE
+ALTER TABLE name [ ON CLUSTER cluster ] MATERIALIZE COLUMN colname [ IN PARTITION partition_expression ]
+
+# CASE COMMENT
+ALTER TABLE name [ ON CLUSTER cluster ] COMMENT COLUMN [ IF EXISTS ] colname 'comment'
+
+# CASE REMOVE_PROPERTY
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY COLUMN [ IF EXISTS ] colname REMOVE { DEFAULT | ALIAS | MATERIALIZED | CODEC | COMMENT | TTL | SETTINGS }
+
+# CASE MODIFY_SETTING
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY COLUMN [ IF EXISTS ] colname MODIFY SETTING setting [, ...]
+
+# CASE RESET_SETTING
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY COLUMN [ IF EXISTS ] colname RESET SETTING setting_name [, ...]
+
+# WHERE setting
+setting_name = value

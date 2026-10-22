@@ -1,0 +1,6 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/named-collection.mdx
+
+CREATE NAMED COLLECTION [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] AS entry [, ...]
+
+# WHERE entry
+key_name = 'value' [ [ NOT ] OVERRIDABLE ]

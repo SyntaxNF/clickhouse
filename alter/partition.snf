@@ -1,0 +1,34 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/partition.mdx
+
+# CASE DETACH
+ALTER TABLE name [ ON CLUSTER cluster ] DETACH { PARTITION partition_expression | PART 'part_name' }
+
+# CASE ATTACH
+ALTER TABLE name [ ON CLUSTER cluster ] ATTACH { PARTITION partition_expression | PART 'part_name' }
+
+# CASE ATTACH_FROM
+ALTER TABLE name [ ON CLUSTER cluster ] ATTACH PARTITION partition_expression FROM source_table
+
+# CASE REPLACE_FROM
+ALTER TABLE name [ ON CLUSTER cluster ] REPLACE PARTITION partition_expression FROM source_table
+
+# CASE DROP
+ALTER TABLE name [ ON CLUSTER cluster ] DROP { PARTITION partition_expression | PART 'part_name' }
+
+# CASE DROP_DETACHED
+ALTER TABLE name [ ON CLUSTER cluster ] DROP DETACHED { PARTITION partition_expression | PART 'part_name' }
+
+# CASE MOVE_STORAGE
+ALTER TABLE name [ ON CLUSTER cluster ] MOVE { PARTITION partition_expression | PART 'part_name' } TO { DISK 'disk_name' | VOLUME 'volume_name' }
+
+# CASE MOVE_TABLE
+ALTER TABLE name [ ON CLUSTER cluster ] MOVE PARTITION partition_expression TO TABLE target_table
+
+# CASE FETCH
+ALTER TABLE name [ ON CLUSTER cluster ] FETCH PARTITION partition_expression FROM 'replica_path'
+
+# CASE FREEZE
+ALTER TABLE name [ ON CLUSTER cluster ] FREEZE [ PARTITION partition_expression ] [ WITH NAME 'backup_name' ]
+
+# CASE UNFREEZE
+ALTER TABLE name [ ON CLUSTER cluster ] UNFREEZE [ PARTITION partition_expression ] WITH NAME 'backup_name'

@@ -1,0 +1,29 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/dictionary.mdx
+
+# CASE NORMAL
+CREATE DICTIONARY name ( attribute [, ...] )
+PRIMARY KEY primary_key
+SOURCE ( CLICKHOUSE ( DB 'source_database' TABLE 'source_table' ) )
+LAYOUT ( COMPLEX_KEY_HASHED ( ) )
+LIFETIME ( MIN lifetime_min MAX lifetime_max )
+
+# WHERE attribute
+colname datatype
+
+# CASE EXTENDED
+{ CREATE DICTIONARY [ IF NOT EXISTS ] | CREATE OR REPLACE DICTIONARY } name [ ON CLUSTER cluster ]
+( dictionary_attribute [, ...] )
+PRIMARY KEY key_column [, ...]
+SOURCE ( dictionary_source )
+LAYOUT ( { FLAT | HASHED | COMPLEX_KEY_HASHED | HASHED_ARRAY | COMPLEX_KEY_HASHED_ARRAY } ( ) )
+LIFETIME ( { MIN lifetime_min MAX lifetime_max | lifetime_max } )
+[ SETTINGS ( dictionary_setting [, ...] ) ] [ COMMENT 'comment' ]
+
+# WHERE dictionary_attribute
+colname datatype [ { DEFAULT | EXPRESSION } attribute_expression ] [ HIERARCHICAL ] [ INJECTIVE ] [ IS_OBJECT_ID ]
+
+# WHERE dictionary_source
+{ CLICKHOUSE ( [ HOST 'host' ] [ PORT port ] [ USER 'source_user' ] [ PASSWORD 'source_password' ] [ DB 'source_database' ] { TABLE 'source_table' [ WHERE 'condition' ] | QUERY 'source_query' } [ SECURE secure ] ) | HTTP ( URL 'url' FORMAT 'format_name' ) | FILE ( PATH 'file_path' FORMAT 'format_name' ) }
+
+# WHERE dictionary_setting
+setting_name = value

@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/named-collection.mdx
+
+# CASE SET
+ALTER NAMED COLLECTION [ IF EXISTS ] name [ ON CLUSTER cluster ] SET entry [, ...]
+
+# CASE DELETE
+ALTER NAMED COLLECTION [ IF EXISTS ] name [ ON CLUSTER cluster ] DELETE key_name [, ...]
+
+# WHERE entry
+key_name = 'value' [ [ NOT ] OVERRIDABLE ]

@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/row-policy.mdx
+
+CREATE ROW POLICY [ { IF NOT EXISTS | OR REPLACE } ] name [, ...]
+[ ON CLUSTER cluster ] ON table_name [ IN access_storage ]
+[ FOR SELECT ] USING { condition | NONE }
+[ AS { PERMISSIVE | RESTRICTIVE } ]
+[ TO { role [, ...] | ALL [ EXCEPT excluded_role [, ...] ] } ]

@@ -1,0 +1,11 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/execute_as.mdx
+
+# CASE SESSION
+EXECUTE AS user
+
+# CASE QUERY
+EXECUTE AS user query_statement
+
+# STATEMENT query_statement
+SELECT
+WITH

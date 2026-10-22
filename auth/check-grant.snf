@@ -1,0 +1,6 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/check-grant.mdx
+
+CHECK GRANT privilege [, ...] ON scope
+
+# WHERE privilege
+privilege_name [ ( colname [, ...] ) ]

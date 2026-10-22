@@ -1,0 +1,8 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/view.mdx
+
+# CASE NORMAL
+CREATE OR REPLACE VIEW name DEFINER = definer SQL SECURITY security AS query_statement COMMENT 'comment'
+
+# STATEMENT query_statement
+SELECT
+WITH

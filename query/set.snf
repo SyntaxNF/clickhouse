@@ -1,0 +1,6 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/set.mdx
+
+SET setting [, ...]
+
+# WHERE setting
+setting_name = value

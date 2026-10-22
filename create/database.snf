@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/database.mdx
+
+# CASE NORMAL
+CREATE DATABASE name ENGINE = engine [ COMMENT 'comment' ]
+
+# CASE EXTENDED
+CREATE DATABASE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] [ ENGINE = engine ] [ SETTINGS database_setting [, ...] ] [ COMMENT 'comment' ]
+
+# WHERE database_setting
+setting_name = value

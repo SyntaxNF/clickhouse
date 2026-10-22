@@ -1,0 +1,7 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/function.mdx
+
+# CASE NORMAL
+CREATE FUNCTION name AS ( argument [, ...] ) -> expression
+
+# CASE EXTENDED
+CREATE [ OR REPLACE ] FUNCTION name [ ON CLUSTER cluster ] AS ( [ argument [, ...] ] ) -> expression

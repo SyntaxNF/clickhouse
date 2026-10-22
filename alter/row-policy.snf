@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/row-policy.mdx
+
+# CASE MODIFY
+ALTER ROW POLICY [ IF EXISTS ] name [ ON CLUSTER cluster ] ON table_name
+[ AS { PERMISSIVE | RESTRICTIVE } ]
+[ [ FOR SELECT ] USING { condition | NONE } ]
+[ TO { role [, ...] | ALL [ EXCEPT excluded_role [, ...] ] } ]
+
+# CASE RENAME
+ALTER ROW POLICY [ IF EXISTS ] name ON table_name RENAME TO new_name [ ON CLUSTER cluster ]

@@ -1,0 +1,16 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/grant.mdx
+
+# CASE NORMAL
+GRANT privilege [, ...] ON scope TO grantee
+
+# WHERE privilege
+{ SELECT | INSERT | CREATE TABLE | CREATE VIEW | CREATE DICTIONARY | ALTER TABLE | DROP TABLE | DROP VIEW | DROP DICTIONARY | TRUNCATE | OPTIMIZE }
+
+# CASE EXTENDED
+GRANT [ ON CLUSTER cluster ] privilege_spec [, ...] ON scope TO grantee [, ...] [ WITH GRANT OPTION ] [ WITH REPLACE OPTION ]
+
+# CASE CURRENT_GRANTS
+GRANT CURRENT GRANTS { ( privilege_spec [, ...] ON scope ) | ON scope } TO grantee [, ...] [ WITH GRANT OPTION ] [ WITH REPLACE OPTION ]
+
+# WHERE privilege_spec
+privilege_name [ ( colname [, ...] ) ]

@@ -1,0 +1,16 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/role.mdx
+
+# CASE NORMAL
+CREATE ROLE name
+
+# CASE EXTENDED
+CREATE ROLE [ { IF NOT EXISTS | OR REPLACE } ] name [, ...] [ ON CLUSTER cluster ] [ IN access_storage ] [ SETTINGS role_setting [, ...] ]
+
+# WHERE role_setting
+{ constrained_setting | PROFILE 'profile_name' }
+
+# WHERE constrained_setting
+variable { = value [ MIN = min_value ] [ MAX = max_value ] [ writability ] | MIN = min_value [ MAX = max_value ] [ writability ] | MAX = max_value [ writability ] | writability }
+
+# WHERE writability
+{ CONST | READONLY | WRITABLE | CHANGEABLE_IN_READONLY }

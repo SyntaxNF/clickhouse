@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/alter/setting.mdx
+
+# CASE MODIFY
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY SETTING setting [, ...]
+
+# CASE RESET
+ALTER TABLE name [ ON CLUSTER cluster ] RESET SETTING setting_name [, ...]
+
+# WHERE setting
+setting_name = value

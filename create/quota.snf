@@ -1,0 +1,17 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/quota.mdx
+
+CREATE QUOTA [ { IF NOT EXISTS | OR REPLACE } ] name [ ON CLUSTER cluster ]
+[ IN access_storage ]
+[ { KEYED BY { USER_NAME | IP_ADDRESS | FORWARDED_IP_ADDRESS | CLIENT_KEY | CLIENT_KEY , USER_NAME | CLIENT_KEY , IP_ADDRESS | NORMALIZED_QUERY_HASH } | NOT KEYED } ]
+[ quota_interval [, ...] ]
+[ TO assignee ]
+
+# WHERE quota_interval
+FOR [ RANDOMIZED ] INTERVAL duration { SECOND | MINUTE | HOUR | DAY | WEEK | MONTH | QUARTER | YEAR }
+{ MAX quota_limit [, ...] | NO LIMITS | TRACKING ONLY }
+
+# WHERE quota_limit
+{ QUERIES | QUERY SELECTS | QUERY INSERTS | ERRORS | RESULT ROWS | RESULT BYTES | READ ROWS | READ BYTES | EXECUTION TIME | WRITTEN BYTES | FAILED SEQUENTIAL AUTHENTICATIONS } = maximum
+
+# WHERE assignee
+{ role [, ...] | ALL [ EXCEPT excluded_role [, ...] ] }

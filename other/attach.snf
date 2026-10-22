@@ -1,0 +1,10 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/attach.mdx
+
+# CASE OBJECT
+ATTACH { TABLE | DICTIONARY | DATABASE } [ IF NOT EXISTS ] name [ ON CLUSTER cluster ]
+
+# CASE TABLE_FROM
+ATTACH TABLE [ IF NOT EXISTS ] name FROM 'path' [ ON CLUSTER cluster ] ( column_definition [, ...] ) ENGINE = engine
+
+# WHERE column_definition
+colname datatype

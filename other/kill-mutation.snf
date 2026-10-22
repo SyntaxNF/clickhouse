@@ -1,0 +1,3 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/kill.mdx
+
+KILL MUTATION [ ON CLUSTER cluster ] WHERE condition [ TEST ] [ FORMAT format_name ]

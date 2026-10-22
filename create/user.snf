@@ -1,0 +1,32 @@
+# https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/create/user.mdx
+
+# CASE NORMAL
+CREATE USER name IDENTIFIED WITH auth_type BY 'password'
+
+# CASE EXTENDED
+CREATE USER [ { IF NOT EXISTS | OR REPLACE } ] name [, ...] [ ON CLUSTER cluster ]
+[ { VALID UNTIL 'valid_until' | VALID FOR INTERVAL interval_expression } ]
+[ authentication ] [ HOST host_filter ] [ IN access_storage ]
+[ ROLE assigned_role [, ...] ] [ DEFAULT ROLE default_role [, ...] ] [ DEFAULT DATABASE { database_name | NONE } ]
+[ GRANTEES grantees ] [ SETTINGS user_setting [, ...] ]
+
+# WHERE authentication
+{ NOT IDENTIFIED | IDENTIFIED WITH auth_type BY 'password' | IDENTIFIED WITH NO_PASSWORD | IDENTIFIED WITH LDAP SERVER 'server_name' | IDENTIFIED WITH KERBEROS [ REALM 'realm' ] | IDENTIFIED WITH SSL_CERTIFICATE { CN 'common_name' | SAN 'subject_alt_name' } | IDENTIFIED WITH SSH_KEY BY KEY 'public_key' TYPE 'key_type' | IDENTIFIED WITH HTTP SERVER 'server_name' [ SCHEME 'scheme' ] }
+
+# WHERE host_filter
+{ host_item [, ...] | ANY | NONE }
+
+# WHERE host_item
+{ LOCAL | NAME 'host' | REGEXP 'pattern' | IP 'address' | LIKE 'pattern' }
+
+# WHERE grantees
+{ grantee [, ...] | ANY | NONE } [ EXCEPT excluded_grantee [, ...] ]
+
+# WHERE user_setting
+{ constrained_setting | PROFILE 'profile_name' }
+
+# WHERE constrained_setting
+variable { = value [ MIN = min_value ] [ MAX = max_value ] [ writability ] | MIN = min_value [ MAX = max_value ] [ writability ] | MAX = max_value [ writability ] | writability }
+
+# WHERE writability
+{ CONST | READONLY | WRITABLE | CHANGEABLE_IN_READONLY }
