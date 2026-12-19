@@ -2,7 +2,7 @@
 
 The reference target is **ClickHouse 26.9.24.8**, the self-hosted version used for syntax and integration validation. Most sources are pinned to the official [`v26.9.24.8-stable` source tree](https://github.com/ClickHouse/ClickHouse/tree/v26.9.24.8-stable), commit `f5723340b68e64722e707f34f084c3097437927c`. The backup/restore reference is pinned separately to the official documentation repository at `89036285e33b88b424ebc397cce3cb70e9c2b5a9`. Those commands are also checked against the target server.
 
-This is a statement-oriented SNF library. It covers substantially more syntax than the Studio operation registry exposes. A source file or CASE does not imply that the Runner offers, authorizes, or executes it. Version, object engine, privileges, storage configuration, cluster configuration and experimental-feature settings remain runtime requirements.
+This is a statement-oriented SNF library. A source file or CASE describes syntax, not whether a consumer supports or authorizes the operation. Version, object engine, privileges, storage configuration, cluster configuration and experimental-feature settings remain runtime requirements.
 
 ## Coverage
 
@@ -83,7 +83,7 @@ Every `.snf` begins with its exact source URL. Related definitions are grouped b
 
 ## Syntax decisions and corrections
 
-- The first CASE in the original operation definitions is `NORMAL`, except for the existing `alter/table` cases. Their original first ASTs and UIDs are preserved; `test/operation-defaults.json` records the compatibility contract. Added CASEs are independent syntax choices. Studio maintains an explicit CASE allowlist.
+- The first CASE in the original operation definitions is `NORMAL`, except for the existing `alter/table` cases. Their original first ASTs and UIDs are preserved; `test/operation-defaults.json` records the compatibility contract. Added CASEs are independent syntax choices.
 - Ordinary views are changed using `CREATE OR REPLACE VIEW`. `ALTER TABLE ... MODIFY QUERY` is modeled under materialized views only; it is not a general ordinary-view rewrite operation.
 - Quota counters use the accepted keyword spelling (`QUERY SELECTS`, `RESULT ROWS`, etc.). Upstream also documents lowercase underscored identifiers, which must remain lowercase. The distinction is visible in the official [quota parser](https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/src/Parsers/Access/ParserCreateQuotaQuery.cpp) and [quota keyword definitions](https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/src/Access/Common/QuotaDefs.cpp).
 - `SHOW SETTINGS` requires LIKE/ILIKE. `SHOW CREATE FUNCTION name` is not accepted by the target parser; function definitions can be read through `system.functions`. SYSTEM view-refresh commands and format-schema cache clearing do not receive a blanket `ON CLUSTER` clause.
@@ -100,12 +100,12 @@ This library is **not a complete ClickHouse parser or semantic validator**, and 
 - SQL UDF creation is covered; executable UDF server configuration is not. Multi-method authentication, per-authentication grants and every external authentication parameter are not modeled. The newest per-normalized-hash quota limit and IP-prefix quota-key options are not individually modeled. Quota/profile/policy syntax does not enforce business rules between values.
 - Deprecated LIVE/WINDOW VIEW syntax, workload/resource objects, masking policies, handler definitions, temporary access tokens, experimental transactions and the full set of server lifecycle/listener SYSTEM commands are intentionally outside this version of the library. BACKUP/RESTORE storage backends and credentials must be configured by the caller.
 - ALTER sources expose common actions as separate CASEs; arbitrary mixed multi-action ALTER statements are not a catch-all freeform field. Type-specific column statistics and every specialized projection/index/storage option are not yet modeled.
-- The default operation templates are intentionally narrower than their additional CASEs because Runner validation locks the supported object paths and engines. Broader syntax can be published without expanding product permissions or claiming all forms are available in the UI.
+- Additional CASEs can describe forms outside the original operation defaults without changing their AST/UID contract.
 
 ## Verification scope
 
 `test/verify.mjs` compiles every CASE and generates representative samples for every optional and enumeration branch, including their required ancestors. It verifies the original operation AST/UID digests. With `--live`, the same generated SQL is submitted as `EXPLAIN AST` to the target server; it does not execute DDL, DML, access changes, backups or SYSTEM actions. Samples choose valid scalar values and known semantic dependencies such as ORDER BY for WITH TIES.
 
-This checks syntax, not a Cartesian product of clauses, cross-object dependencies, deployment permissions, asynchronous mutation completion or storage-engine behavior. Studio's separate real-database operation/query/data suites exercise the supported product paths with actual execution.
+This checks syntax, not a Cartesian product of clauses, cross-object dependencies, deployment permissions, asynchronous mutation completion or storage-engine behavior.
 
 The 2026-10-23 validation run covered **88 source files, 235 CASE/implicit entries and 1,275 representative branch samples**. All samples passed strict SNF compilation and `EXPLAIN AST` against ClickHouse 26.9.24.8. The 28 original operation AST/UID digests also matched.

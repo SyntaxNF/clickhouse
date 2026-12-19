@@ -1,40 +1,27 @@
-# ClickHouse SNF definitions
+# ClickHouse SNF
 
-A statement-oriented ClickHouse syntax library, published by Breeze Studio's unified SNF site at `/clickhouse`. The reference and validation target is **ClickHouse 26.9.24.8**. See [SOURCES.md](SOURCES.md) for exact official references, coverage, syntax decisions and explicit gaps.
+本仓库维护 ClickHouse 的 SNF（Syntax Normal Form）模板，用于阅读 SQL 语法，并为语法编辑器和 SQL 生成器提供结构化输入。
 
-The library includes object DDL, access control, SELECT/DML, metadata queries, table mutations, maintenance, backups and common SYSTEM commands. Studio exposes a smaller, explicitly allowed subset of these definitions; publishing a source or CASE does not enable that operation in the product.
+## 版本基线与覆盖范围
 
-## Layout and compatibility
+参考与验证目标为 ClickHouse 26.9.24.8。每个 `.snf` 文件首行记录官方来源；固定版本、语句覆盖范围和已知缺口见 [SOURCES.md](SOURCES.md)。
 
-- `create/`, `alter/`, `drop/`: object definitions and changes.
-- `auth/`: grants, roles, access-storage moves and privilege checks.
-- `query/`: query and data statements.
-- `other/`, `system/`: maintenance and administration.
-- `test/`: source compilation, representative branch syntax checks and the original operation AST/UID compatibility fixtures.
+## 目录
 
-One physical statement family lives in one file. Different supported forms use CASEs. The original Studio operation CASE is first (`NORMAL`, or the existing `alter/table` actions); additional forms remain independently selectable. The Runner must allow a CASE explicitly. Names, types, engine parameters and SQL expressions remain typed-by-context leaves, not a full SQL expression parser.
+- `create/`、`alter/`、`drop/`：数据库对象的创建、修改与删除。
+- `auth/`：角色、授权、访问存储迁移与权限检查。
+- `query/`：查询与数据操作。
+- `other/`、`system/`：维护、备份与管理命令。
+- `test/`：源模板编译、分支语法与 AST/UID 兼容性检查。
 
-Do not edit generated `*.snf.json` files. The Studio publishing project generates them beside the sources and writes the site to `snf/definitions/dist/clickhouse/`.
+## 使用
 
-## Generate and validate
+模板按 SQL 语句组织，同一语句的变体使用 `CASE`。名称、类型、引擎参数与 SQL 表达式按上下文传入；模板不负责解析任意 SQL 表达式。语法定义不代表消费方已开放对应操作；版本、权限、支持的分支及执行流程由消费方决定。
 
-Run from the Studio repository root with its pinned Node/pnpm versions and initialized submodules:
+## 维护与检查
 
-```sh
-pnpm --filter @breeze/snf-definitions run init
-pnpm --filter @breeze/snf-definitions run build
-pnpm exec tsx snf/definitions/clickhouse/test/verify.mjs
-```
+维护 `.snf` 源文件，不手工修改生成的 `*.snf.json`。已有操作的首个 `CASE`（通常是 `NORMAL`，`alter/table` 使用既有动作分支）具有兼容性约束；新增语法分支不要打乱已有入口。
 
-The source test parses every file, strictly compiles every CASE and representative optional/enum branches, and checks that the first AST/UID contract of the original 28 operation files has not changed. It loads the workspace SNF compiler at runtime; no generated JSON is used as the validation source.
+[验证脚本](test/verify.mjs)依赖集成工作区的 SNF 编译器，不读取生成 JSON。它解析源模板，严格编译各 `CASE` 和有代表性的可选项、枚举分支，并检查原有 28 个操作模板的首个分支 AST/UID 是否保持兼容。
 
-For an explicit remote syntax check, point `CLICKHOUSE_TEST_CONFIG_FILE` to a private JSON file containing `host`, `port`, `database`, `user`, `password` and `sslmode` (`disable` for HTTP; other values use HTTPS):
-
-```sh
-CLICKHOUSE_TEST_CONFIG_FILE=/private/path/clickhouse-test.json \
-  pnpm exec tsx snf/definitions/clickhouse/test/verify.mjs --live
-```
-
-`--live` submits generated statements only through `EXPLAIN AST` and does not execute their DDL/DML/SYSTEM actions. `--filter=relative/path` narrows the checked sources. `CLICKHOUSE_SNF_REPORT_FILE` optionally saves counts and failure details. Keep connection files and reports with environment details outside this repository.
-
-Syntax verification does not establish permissions, engine compatibility, external-storage availability or execution success. Studio's real-database acceptance suite separately covers its supported create/alter/drop, preview/execute, query and data flows.
+可选的 `--live` 模式通过 `EXPLAIN AST` 进行远程语法检查，不执行被检查的 DDL、DML 或 SYSTEM 操作，也不能验证权限、引擎配置或实际执行结果。集成工作区负责记录运行命令和连接配置。
