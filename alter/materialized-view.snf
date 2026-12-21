@@ -5,7 +5,7 @@ ALTER TABLE name [ ON CLUSTER cluster ] MODIFY QUERY query_statement
 
 # CASE REFRESH
 ALTER TABLE name [ ON CLUSTER cluster ] MODIFY REFRESH
-{ refresh_schedule [ DEPENDS ON dependency [, ...] ] | DEPENDS ON dependency [, ...] ] }
+{ refresh_schedule [ DEPENDS ON dependency [, ...] ] | DEPENDS ON dependency [, ...] }
 [ SETTINGS refresh_setting [, ...] ]
 
 # WHERE refresh_schedule
