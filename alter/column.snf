@@ -34,5 +34,11 @@ ALTER TABLE name [ ON CLUSTER cluster ] MODIFY COLUMN [ IF EXISTS ] colname MODI
 # CASE RESET_SETTING
 ALTER TABLE name [ ON CLUSTER cluster ] MODIFY COLUMN [ IF EXISTS ] colname RESET SETTING setting_name [, ...]
 
+# CASE ADD_ENUM_VALUES
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY COLUMN [ IF EXISTS ] colname ADD ENUM VALUES ( enum_value [, ...] )
+
+# WHERE enum_value
+'enum_label' [ = value ]
+
 # WHERE setting
 setting_name = value

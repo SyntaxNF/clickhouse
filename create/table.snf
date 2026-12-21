@@ -28,20 +28,22 @@ CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] AS source_table [ ENG
 
 # CASE AS_SELECT
 CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ]
-[ ( extended_column [, ...] ) ] ENGINE = engine [ ORDER BY order_expression ]
-[ EMPTY ] AS query_statement
+[ ( table_element [, ...] ) ] ENGINE = engine
+[ PARTITION BY partition_expression ] [ PRIMARY KEY primary_expression ] [ ORDER BY order_expression ]
+[ SAMPLE BY sample_expression ] [ TTL ttl_expression ] [ SETTINGS table_setting [, ...] ]
+[ COMMENT 'comment' ] [ EMPTY ] AS query_statement
 
 # CASE CLONE
-CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] CLONE AS source_table
+CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] CLONE AS source_table [ ENGINE = engine ]
 
 # CASE TABLE_FUNCTION
-CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] AS table_function
+CREATE TABLE [ IF NOT EXISTS ] name [ ON CLUSTER cluster ] [ ( extended_column [, ...] ) ] AS table_function
 
 # WHERE table_element
-{ extended_column | INDEX index_name index_expression TYPE index_type [ GRANULARITY granularity ] | CONSTRAINT constraint_name { CHECK | ASSUME } constraint_expression | PROJECTION projection_name ( projection_query ) }
+{ extended_column | INDEX index_name index_expression TYPE index_type [ GRANULARITY granularity ] | CONSTRAINT constraint_name { CHECK | ASSUME } constraint_expression | PROJECTION projection_name ( projection_query ) | PRIMARY KEY primary_expression }
 
 # WHERE extended_column
-colname datatype [ { DEFAULT | MATERIALIZED | ALIAS | EPHEMERAL } expression ]
+colname datatype [ { NULL | NOT NULL } ] [ { DEFAULT | MATERIALIZED | ALIAS | EPHEMERAL } expression ]
 [ COMMENT 'column_comment' ] [ CODEC ( codec [, ...] ) ] [ TTL column_ttl ]
 
 # WHERE table_setting

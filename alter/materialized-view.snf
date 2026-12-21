@@ -4,8 +4,15 @@
 ALTER TABLE name [ ON CLUSTER cluster ] MODIFY QUERY query_statement
 
 # CASE REFRESH
-ALTER TABLE name [ ON CLUSTER cluster ] MODIFY REFRESH { EVERY interval_expression [ OFFSET offset_expression ] | AFTER interval_expression } [ RANDOMIZE FOR randomize_expression ]
-[ DEPENDS ON dependency [, ...] ]
+ALTER TABLE name [ ON CLUSTER cluster ] MODIFY REFRESH
+{ refresh_schedule [ DEPENDS ON dependency [, ...] ] | DEPENDS ON dependency [, ...] ] }
+[ SETTINGS refresh_setting [, ...] ]
+
+# WHERE refresh_schedule
+{ EVERY interval_expression [ OFFSET offset_expression ] | AFTER interval_expression } [ RANDOMIZE FOR randomize_expression ]
+
+# WHERE refresh_setting
+refresh_setting_name = value
 
 # STATEMENT query_statement
 SELECT

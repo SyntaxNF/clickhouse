@@ -2,22 +2,24 @@
 
 # CASE SELECT
 [ WITH with_expression [, ...] ]
-SELECT [ DISTINCT [ ON ( distinct_expression [, ...] ) ] ] select_item [, ...]
-[ FROM from_expression
+SELECT [ { ALL | DISTINCT [ ON ( distinct_expression [, ...] ) ] } ] select_item [, ...]
+[ FROM from_expression [ FINAL ] [ SAMPLE sample_ratio_expression [ OFFSET sample_offset_expression ] ]
   [ join_clause [ ...] ]
   [ { ARRAY JOIN | LEFT ARRAY JOIN } array_expression [, ...] ] ]
 [ PREWHERE prewhere_condition ] [ WHERE condition ]
 [ GROUP BY grouping_expression [, ...] [ WITH { ROLLUP | CUBE } ] [ WITH TOTALS ] ]
 [ HAVING having_condition ]
-[ WINDOW window_name AS ( window_expression ) ]
+[ WINDOW window [, ...] ]
 [ QUALIFY qualify_condition ]
 [ ORDER BY ordering [, ...] ]
-[ LIMIT limit_by BY limit_by_expression [, ...] ]
+[ LIMIT { [ by_offset_count , ] limit_by | limit_by OFFSET by_offset_count } BY { ALL | limit_by_expression [, ...] } ]
 [ LIMIT limit_count [ OFFSET offset_count ] [ WITH TIES ] ]
 [ SETTINGS setting [, ...] ] [ FORMAT format_name ]
 
 # CASE UNION
-( query_statement ) { UNION ALL | UNION DISTINCT | INTERSECT | EXCEPT } ( other_query )
+( query_statement )
+{ UNION [ { ALL | DISTINCT } ] | INTERSECT [ { ALL | DISTINCT } ] | EXCEPT [ { ALL | DISTINCT } ] }
+( other_query )
 
 # WHERE select_item
 expression [ AS alias ]
@@ -30,6 +32,9 @@ expression [ AS alias ]
 
 # WHERE ordering
 order_expression [ { ASC | DESC } ] [ NULLS { FIRST | LAST } ] [ COLLATE 'collation' ] [ WITH FILL [ FROM fill_from ] [ TO fill_to ] [ STEP fill_step ] ]
+
+# WHERE window
+window_name AS ( window_expression )
 
 # WHERE setting
 setting_name = value

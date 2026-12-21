@@ -8,6 +8,9 @@ SELECT
 WITH
 
 # CASE EXTENDED
-{ CREATE VIEW [ IF NOT EXISTS ] | CREATE OR REPLACE VIEW } name [ ( alias [, ...] ) ] [ ON CLUSTER cluster ]
+{ CREATE VIEW [ IF NOT EXISTS ] | CREATE OR REPLACE VIEW } name [ ON CLUSTER cluster ] [ ( alias [, ...] ) ]
 [ DEFINER = definer ] [ SQL SECURITY { DEFINER | INVOKER | NONE } ]
 AS query_statement [ COMMENT 'comment' ]
+
+# CASE TEMPORARY
+CREATE TEMPORARY VIEW [ IF NOT EXISTS ] view_name AS query_statement

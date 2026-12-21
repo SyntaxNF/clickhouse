@@ -1,16 +1,21 @@
 # https://github.com/ClickHouse/ClickHouse/blob/v26.9.24.8-stable/docs/reference/statements/insert-into.mdx
 
 # CASE VALUES
-INSERT INTO table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] VALUES row [, ...]
+INSERT INTO [ TABLE ] table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] VALUES row [, ...]
 
 # CASE SELECT
-INSERT INTO table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] query_statement
+INSERT INTO [ TABLE ] table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] query_statement
 
 # CASE FORMAT
-INSERT INTO table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] FORMAT format_name data
+INSERT INTO [ TABLE ] table_name [ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] FORMAT format_name data
 
 # CASE FUNCTION
-INSERT INTO FUNCTION table_function [ SETTINGS setting [, ...] ] query_statement
+INSERT INTO [ TABLE ] FUNCTION table_function [ PARTITION BY partition_expression ]
+[ ( colname [, ...] ) ] [ SETTINGS setting [, ...] ] query_statement
+
+# CASE FROM_INFILE
+INSERT INTO [ TABLE ] table_name [ ( colname [, ...] ) ] FROM INFILE 'file_name'
+[ COMPRESSION 'compression' ] [ SETTINGS setting [, ...] ] [ FORMAT format_name ]
 
 # WHERE row
 ( expression [, ...] )

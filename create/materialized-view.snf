@@ -20,15 +20,18 @@ AS query_statement [ COMMENT 'comment' ]
 AS query_statement [ COMMENT 'comment' ]
 
 # CASE REFRESHABLE
-CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] name [ ON CLUSTER cluster ]
-REFRESH { EVERY interval_expression [ OFFSET offset_expression ] | AFTER interval_expression }
-[ RANDOMIZE FOR randomize_expression ] [ DEPENDS ON dependency [, ...] ] [ SETTINGS refresh_setting [, ...] ]
-[ APPEND ] { TO target_table | ENGINE = engine [ ORDER BY order_expression ] } [ EMPTY ]
+{ CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] | CREATE OR REPLACE MATERIALIZED VIEW } name [ ON CLUSTER cluster ]
+REFRESH { refresh_schedule [ DEPENDS ON dependency [, ...] ] | DEPENDS ON dependency [, ...] }
+[ SETTINGS refresh_setting [, ...] ] [ APPEND [ INCREMENTAL ] ]
+{ TO target_table | ENGINE = engine [ ORDER BY order_expression ] } [ EMPTY ]
 [ DEFINER = definer ] [ SQL SECURITY { DEFINER | NONE } ]
 AS query_statement [ COMMENT 'comment' ]
+
+# WHERE refresh_schedule
+{ EVERY interval_expression [ OFFSET offset_expression ] | AFTER interval_expression } [ RANDOMIZE FOR randomize_expression ]
 
 # WHERE view_column
 colname datatype
 
 # WHERE refresh_setting
-setting_name = value
+refresh_setting_name = value

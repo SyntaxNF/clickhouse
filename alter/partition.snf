@@ -25,10 +25,16 @@ ALTER TABLE name [ ON CLUSTER cluster ] MOVE { PARTITION partition_expression | 
 ALTER TABLE name [ ON CLUSTER cluster ] MOVE PARTITION partition_expression TO TABLE target_table
 
 # CASE FETCH
-ALTER TABLE name [ ON CLUSTER cluster ] FETCH PARTITION partition_expression FROM 'replica_path'
+ALTER TABLE name [ ON CLUSTER cluster ] FETCH { PARTITION partition_expression | PART 'part_name' } FROM 'replica_path'
 
 # CASE FREEZE
 ALTER TABLE name [ ON CLUSTER cluster ] FREEZE [ PARTITION partition_expression ] [ WITH NAME 'backup_name' ]
 
 # CASE UNFREEZE
 ALTER TABLE name [ ON CLUSTER cluster ] UNFREEZE [ PARTITION partition_expression ] WITH NAME 'backup_name'
+
+# CASE FORGET
+ALTER TABLE name FORGET PARTITION partition_expression
+
+# CASE REWRITE
+ALTER TABLE name REWRITE PARTS [ IN PARTITION partition_expression ]
